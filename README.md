@@ -1,2 +1,2 @@
 # python-learning-labs
-Contains:  Python basics, Functions, Loops, File handling, Automation scripts, Jupyter notebooks
+A structured collection of Python programming exercises, automation scripts, and Jupyter notebooks documenting my learning journey.
