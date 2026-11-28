@@ -1,0 +1,76 @@
+{
+  "backend": "numpy-ols-fallback",
+  "rows": 4213,
+  "num_features": 20,
+  "train_samples": 3370,
+  "test_samples": 843,
+  "train_metrics": {
+    "mae": 392.4212,
+    "mse": 258712.5537,
+    "rmse": 508.6379,
+    "r2": 0.703
+  },
+  "test_metrics": {
+    "mae": 391.7927,
+    "mse": 257589.0577,
+    "rmse": 507.5323,
+    "r2": 0.718
+  },
+  "model_comparison": {
+    "LinearRegression": {
+      "train": {
+        "mae": 392.4212,
+        "mse": 258712.5537,
+        "rmse": 508.6379,
+        "r2": 0.703
+      },
+      "test": {
+        "mae": 391.7927,
+        "mse": 257589.0577,
+        "rmse": 507.5323,
+        "r2": 0.718
+      }
+    },
+    "Ridge(alpha=10.0)": {
+      "train": {
+        "mae": 392.7866,
+        "mse": 258807.0234,
+        "rmse": 508.7308,
+        "r2": 0.7029
+      },
+      "test": {
+        "mae": 391.2846,
+        "mse": 257017.8203,
+        "rmse": 506.9692,
+        "r2": 0.7186
+      }
+    }
+  },
+  "top_standardized_features": [
+    {
+      "feature": "angle_of_incidence",
+      "standardized_coef": -400.9907
+    },
+    {
+      "feature": "azimuth",
+      "standardized_coef": -399.3855
+    },
+    {
+      "feature": "shortwave_radiation_backwards_sfc",
+      "standardized_coef": 344.5586
+    },
+    {
+      "feature": "wind_speed_900_mb",
+      "standardized_coef": -296.7019
+    },
+    {
+      "feature": "wind_speed_10_m_above_gnd",
+      "standardized_coef": 161.8712
+    }
+  ],
+  "charts_generated": [
+    "target_distribution.png",
+    "actual_vs_predicted_and_residuals.png",
+    "top_feature_coefficients.png"
+  ]
+}

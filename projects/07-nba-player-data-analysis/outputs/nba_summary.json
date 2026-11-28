@@ -1,0 +1,18 @@
+{
+  "raw_rows": 458,
+  "cleaned_rows": 457,
+  "raw_missing_cells": 104,
+  "remaining_missing_cells": 0,
+  "duplicate_rows_detected": 0,
+  "mean_salary_used_for_imputation": 4842684.11,
+  "median_salary": 2869440.0,
+  "mean_age": 26.94,
+  "unique_teams": 30,
+  "players_over_30": 91,
+  "texas_players_under_25": 2,
+  "charts_generated": [
+    "top10_team_payroll.png",
+    "salary_by_position.png",
+    "top10_colleges.png"
+  ]
+}

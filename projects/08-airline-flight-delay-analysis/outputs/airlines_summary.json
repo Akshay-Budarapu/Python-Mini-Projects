@@ -1,0 +1,30 @@
+{
+  "rows": 4408,
+  "columns": 24,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "unique_airports": 29,
+  "year_range": [
+    2003,
+    2016
+  ],
+  "total_flights": 52445768,
+  "delayed_flights": 10588018,
+  "cancelled_flights": 941364,
+  "on_time_rate_pct": 77.78,
+  "delay_rate_pct": 20.19,
+  "top_delayed_airport": "ATL",
+  "top_delayed_airport_count": 1052410,
+  "delay_causes_total": {
+    "Carrier": 2532980,
+    "Late Aircraft": 3478260,
+    "National Aviation System": 4207790,
+    "Weather": 344780,
+    "Security": 24577
+  },
+  "charts_generated": [
+    "top10_delayed_airports.png",
+    "delay_causes_breakdown.png",
+    "yearly_delay_rate_trend.png"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "7488ccba-65a9-4b5e-b8d1-b159f02d267f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class FileManager:\n",
+    "    def __init__(self, filename):\n",
+    "        self.file = filename   # encapsulation\n",
+    "\n",
+    "    def show(self):\n",
+    "        with open(self.file, \"r\") as f:\n",
+    "            print(\"\\nFile Content:\")\n",
+    "            print(f.read())\n",
+    "\n",
+    "    def write(self):\n",
+    "        with open(self.file, \"a\") as f:   # FIXED\n",
+    "            data = input(\"Enter data: \")\n",
+    "            data2 = input(\"Enter more data: \")\n",
+    "            f.write(data + \"\\n\")\n",
+    "            f.write(data2 + \"\\n\")\n",
+    "\n",
+    "    def append(self):\n",
+    "        with open(self.file, \"a\") as f:\n",
+    "            k = input(\"Enter new data: \")\n",
+    "            f.write(k + \"\\n\")\n",
+    "\n",
+    "    def tell(self):\n",
+    "        with open(self.file, \"r+\") as f:\n",
+    "            print(\"Cursor position:\", f.tell())\n",
+    "\n",
+    "    def action(self):\n",
+    "        with open(self.file, \"r+\") as f:\n",
+    "            data = f.read()\n",
+    "            print(\"Old Data:\\n\", data)\n",
+    "            f.seek(0, 2)\n",
+    "            k = input(\"Enter text: \")\n",
+    "            f.write(\"\\n\" + k)\n",
+    "\n",
+    "    def delete(self):\n",
+    "        with open(self.file, \"r\") as f:\n",
+    "            lines = f.readlines()\n",
+    "\n",
+    "        k = int(input(\"Enter line number to delete: \")) - 1\n",
+    "\n",
+    "        if 0 <= k < len(lines):   # SAFE DELETE\n",
+    "            del lines[k]\n",
+    "        else:\n",
+    "            print(\"Invalid line number!\")\n",
+    "            return\n",
+    "\n",
+    "        with open(self.file, \"w\") as f:\n",
+    "            f.writelines(lines)\n",
+    "\n",
+    "    def ar(self):\n",
+    "        with open(self.file, \"a+\") as f:\n",
+    "            k = input(\"Enter text: \")\n",
+    "            f.write(\"\\n\" + k)\n",
+    "            f.seek(0)\n",
+    "            print(f.read())\n",
+    "\n",
+    "    def showline(self):\n",
+    "        with open(self.file, \"r\") as f:\n",
+    "            print(f.readlines())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4ef7b185-2b3a-49a4-afee-be73130b4698",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

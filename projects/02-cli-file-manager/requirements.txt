@@ -1,0 +1,4 @@
+# CLI requires Python standard library only.
+# Optional (for web storage analytics explorer):
+fastapi>=0.110.0
+uvicorn>=0.29.0

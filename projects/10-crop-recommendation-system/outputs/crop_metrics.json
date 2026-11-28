@@ -1,0 +1,27 @@
+{
+  "backend": "numpy-cart-fallback",
+  "rows": 2200,
+  "num_classes": 22,
+  "train_samples": 1760,
+  "test_samples": 440,
+  "metrics": {
+    "accuracy": 0.9932,
+    "macro_precision": 0.9934,
+    "macro_recall": 0.9932,
+    "macro_f1": 0.9932
+  },
+  "feature_importances": {
+    "P": 0.2692,
+    "rainfall": 0.2588,
+    "humidity": 0.2059,
+    "K": 0.1509,
+    "N": 0.0977,
+    "temperature": 0.0114,
+    "ph": 0.0061
+  },
+  "charts_generated": [
+    "feature_correlation_heatmap.png",
+    "feature_importances.png",
+    "confusion_matrix.png"
+  ]
+}

@@ -1,0 +1,3 @@
+Welcome to the CLI File Manager!
+This sample file demonstrates reading, appending, searching, and deleting lines.
+Python file handling with context managers keeps files safe.

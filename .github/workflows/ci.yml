@@ -1,0 +1,40 @@
+name: Python Mini-Projects CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install repository dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile-check all Python files
+        run: python -m compileall -q projects scripts
+
+      - name: Lint with Ruff
+        run: ruff check projects scripts
+
+      - name: Run full-repository security & privacy scan
+        run: python scripts/security_scan.py
+
+      - name: Run all 11 project test suites
+        run: python scripts/run_all_tests.py

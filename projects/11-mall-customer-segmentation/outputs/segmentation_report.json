@@ -1,0 +1,73 @@
+{
+  "backend": "numpy-kmeans-fallback",
+  "rows": 200,
+  "selected_k": 5,
+  "inertia": 168.25,
+  "silhouette_score": 0.4166,
+  "elbow_inertias": {
+    "2": 389.39,
+    "3": 295.5,
+    "4": 205.23,
+    "5": 168.25,
+    "6": 133.87,
+    "7": 117.01,
+    "8": 105.64,
+    "9": 92.43,
+    "10": 81.82,
+    "11": 72.68
+  },
+  "silhouette_scores": {
+    "2": 0.3355,
+    "3": 0.359,
+    "4": 0.404,
+    "5": 0.4166,
+    "6": 0.4274,
+    "7": 0.4172,
+    "8": 0.4215,
+    "9": 0.4182,
+    "10": 0.4014,
+    "11": 0.4067
+  },
+  "cluster_profiles": [
+    {
+      "cluster": 0,
+      "customers": 39,
+      "avg_age": 39.9,
+      "avg_income_k": 86.1,
+      "avg_spending_score": 19.4
+    },
+    {
+      "cluster": 1,
+      "customers": 20,
+      "avg_age": 46.2,
+      "avg_income_k": 26.8,
+      "avg_spending_score": 18.4
+    },
+    {
+      "cluster": 2,
+      "customers": 54,
+      "avg_age": 25.2,
+      "avg_income_k": 41.1,
+      "avg_spending_score": 62.2
+    },
+    {
+      "cluster": 3,
+      "customers": 40,
+      "avg_age": 32.9,
+      "avg_income_k": 86.1,
+      "avg_spending_score": 81.5
+    },
+    {
+      "cluster": 4,
+      "customers": 47,
+      "avg_age": 55.6,
+      "avg_income_k": 54.4,
+      "avg_spending_score": 48.9
+    }
+  ],
+  "charts_generated": [
+    "elbow_and_silhouette.png",
+    "clusters_income_vs_spending.png",
+    "clusters_age_vs_spending.png"
+  ]
+}

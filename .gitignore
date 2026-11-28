@@ -1,0 +1,29 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment secrets (keep .env.example, never commit .env)
+.env
+.env.local
+
+# Security quarantine: contains personal UPI payment VPA from original archive
+learning-archive/original-assets/qr.jpeg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated local SQLite databases (auto-created on app startup)
+*.db
+*.sqlite
+*.sqlite3

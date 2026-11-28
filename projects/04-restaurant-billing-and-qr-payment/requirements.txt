@@ -1,0 +1,5 @@
+fastapi>=0.110.0
+uvicorn>=0.29.0
+# Optional for PNG QR image rendering:
+qrcode>=7.4
+Pillow>=10.0
