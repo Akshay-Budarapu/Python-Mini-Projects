@@ -7,7 +7,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import seaborn as sns
 import streamlit as st
-
 from src.analysis import clean_nba_data, load_nba_data
 
 st.set_page_config(page_title="NBA Player Data Analysis", layout="wide")

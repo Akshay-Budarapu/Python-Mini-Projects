@@ -7,8 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-
-from src.model import SolarPowerPredictor, TARGET_COL
+from src.model import TARGET_COL, SolarPowerPredictor
 
 st.set_page_config(page_title="Solar Power Prediction", layout="wide")
 BASE = Path(__file__).parent

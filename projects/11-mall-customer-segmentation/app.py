@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-
 from src.model import run_segmentation
 
 st.set_page_config(page_title="Mall Customer Segmentation", layout="wide")

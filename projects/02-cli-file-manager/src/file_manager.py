@@ -8,15 +8,15 @@ operation logging while preventing path traversal and silent overwrites.
 
 from __future__ import annotations
 
+import hashlib
+import json
+import shutil
+import zipfile
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
-import hashlib
-import json
 from pathlib import Path
-import shutil
 from typing import Dict, List, Optional
-import zipfile
 
 CATEGORIES = {
     "Code": {".py", ".js", ".ts", ".html", ".css", ".sql", ".sh"},

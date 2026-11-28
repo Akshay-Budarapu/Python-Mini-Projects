@@ -15,9 +15,9 @@ from pathlib import Path
 from typing import Any, Dict
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import seaborn as sns
 
@@ -71,10 +71,6 @@ def run_segmentation(
     labels, final_inertia, final_silhouette = fit_kmeans(n_clusters)
     df["Cluster"] = labels
 
-    profiles = (
-        df.groupby("Cluster")[FEATURE_COLS]
-        .agg(["count", "mean"])
-    )
     cluster_summary = []
     for cid in sorted(df["Cluster"].unique()):
         sub = df[df["Cluster"] == cid]
@@ -153,8 +149,8 @@ def run_segmentation(
         "selected_k": n_clusters,
         "inertia": round(final_inertia, 2),
         "silhouette_score": round(final_silhouette, 4),
-        "elbow_inertias": dict(zip([str(k) for k in k_values], inertias)),
-        "silhouette_scores": dict(zip([str(k) for k in k_values], silhouettes)),
+        "elbow_inertias": dict(zip([str(k) for k in k_values], inertias, strict=True)),
+        "silhouette_scores": dict(zip([str(k) for k in k_values], silhouettes, strict=True)),
         "cluster_profiles": cluster_summary,
         "charts_generated": charts,
     }

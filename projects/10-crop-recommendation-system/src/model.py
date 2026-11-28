@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, Tuple
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -31,7 +32,7 @@ FEATURE_COLS = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 
 def _classification_metrics(y_true: np.ndarray, y_pred: np.ndarray, n_classes: int) -> Tuple[Dict[str, float], np.ndarray]:
     cm = np.zeros((n_classes, n_classes), dtype=int)
-    for t, p in zip(y_true, y_pred):
+    for t, p in zip(y_true, y_pred, strict=True):
         cm[t, p] += 1
 
     accuracy = float(np.trace(cm) / np.sum(cm))
@@ -106,7 +107,7 @@ class CropRecommender:
         importances = {
             feat: round(float(imp), 4)
             for feat, imp in sorted(
-                zip(FEATURE_COLS, self.model.feature_importances_),
+                zip(FEATURE_COLS, self.model.feature_importances_, strict=True),
                 key=lambda kv: kv[1],
                 reverse=True,
             )

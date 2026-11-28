@@ -1,7 +1,7 @@
 """Automated tests for the OOP Banking Management System."""
 
-from decimal import Decimal
 import unittest
+from decimal import Decimal
 
 from src.bank import (
     AccountLockedError,

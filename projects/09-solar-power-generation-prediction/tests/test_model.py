@@ -1,8 +1,8 @@
 """Unit tests for Solar Power Generation Prediction."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from src.model import SolarPowerPredictor
 

@@ -8,7 +8,6 @@ from typing import Dict
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-
 from src.billing import RestaurantPOS
 
 app = FastAPI(title="Akshay Restaurant POS", version="2.0.0")
@@ -38,7 +37,7 @@ def api_place_order(req: PlaceOrderRequest):
         order = pos.place_order(req.cart, req.payment_method, req.customer_name, req.coupon_code)
         return {"order": order, "receipt": pos.format_receipt(order)}
     except (ValueError, KeyError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 HTML = """<!DOCTYPE html>

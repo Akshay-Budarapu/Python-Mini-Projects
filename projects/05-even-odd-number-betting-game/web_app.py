@@ -7,7 +7,6 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-
 from src.engine import GameService
 
 app = FastAPI(title="Even-Odd & Number Arcade", version="2.0.0")
@@ -37,7 +36,7 @@ def api_play(req: PlayRequest):
         res = game.play_round(req.username, req.mode, req.choice, req.bet)
         return res.__dict__
     except (ValueError, RuntimeError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/reset/{username}")

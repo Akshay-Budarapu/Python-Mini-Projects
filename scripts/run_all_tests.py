@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS_DIR = ROOT / "projects"
@@ -25,7 +25,7 @@ def main() -> int:
         )
         res = subprocess.run(cmd, cwd=str(pdir), capture_output=True, text=True)
         status = "PASS" if res.returncode == 0 else "FAIL"
-        summary_lines = [l for l in (res.stdout + "\n" + res.stderr).splitlines() if l.strip()]
+        summary_lines = [line for line in (res.stdout + "\n" + res.stderr).splitlines() if line.strip()]
         tail = summary_lines[-1] if summary_lines else ""
         print(f"[{status}] {pdir.name:<42} {tail}")
         if res.returncode != 0:

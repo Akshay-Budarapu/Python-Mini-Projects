@@ -11,9 +11,9 @@ never prints matched sensitive values in output.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
-import sys
+import subprocess
+from pathlib import Path
 from typing import List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +80,18 @@ def main() -> int:
     findings: List[Tuple[str, str, str]] = []
     scanned_files = 0
 
+    tracked_result = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    )
+    tracked_files = {
+        item.decode("utf-8")
+        for item in tracked_result.stdout.split(b"\0")
+        if item
+    }
+
     for path in sorted(ROOT.rglob("*")):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
@@ -97,7 +109,8 @@ def main() -> int:
             findings.append((rel, "file", "Private payment QR image present in public package"))
             continue
         if path.suffix.lower() in (".db", ".sqlite", ".sqlite3"):
-            findings.append((rel, "file", "Committed SQLite database file"))
+            if rel in tracked_files:
+                findings.append((rel, "file", "Committed SQLite database file"))
             continue
 
         if path.suffix.lower() == ".ipynb":

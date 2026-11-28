@@ -1,8 +1,8 @@
 """Automated tests for StudentDatabase (CRUD, attendance, grades, CSV, PDF, backup)."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from src.database import Student, StudentDatabase
 

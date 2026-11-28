@@ -9,14 +9,14 @@ Note: Generating a UPI URI/QR does not verify or process live payments.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime
-from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
-from pathlib import Path
 import sqlite3
-from typing import Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+from typing import Dict, List, Tuple
 from urllib.parse import quote
 
 TWO_PLACES = Decimal("0.01")

@@ -1,8 +1,8 @@
 """Unit tests for Airline Flight Delay Analysis."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from src.analysis import compute_summary, load_airlines_data, run_pipeline
 

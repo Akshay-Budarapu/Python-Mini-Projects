@@ -6,7 +6,6 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
-
 from src.file_manager import WorkspaceFileManager
 
 BASE = Path(__file__).parent
@@ -37,7 +36,7 @@ def api_preview(path: str):
     try:
         return {"path": path, "content": fm.preview_text(path)}
     except (FileNotFoundError, PermissionError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 HTML = """<!DOCTYPE html>

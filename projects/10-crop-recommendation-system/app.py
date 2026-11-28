@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-
 from src.model import CropRecommender
 
 st.set_page_config(page_title="Crop Recommendation System", layout="wide")

@@ -1,8 +1,8 @@
 """Unit tests for Crop Recommendation System."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from src.model import CropRecommender
 

@@ -6,12 +6,12 @@ gambling or payment features.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime
 import json
-from pathlib import Path
 import random
 import sqlite3
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
 from typing import Dict, List, Optional
 
 DIFFICULTY_START_BALANCE = {

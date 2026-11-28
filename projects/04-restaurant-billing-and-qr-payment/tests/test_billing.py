@@ -1,7 +1,7 @@
 """Automated tests for RestaurantPOS."""
 
-from decimal import Decimal
 import unittest
+from decimal import Decimal
 
 from src.billing import RestaurantPOS, build_upi_uri, mask_card_number
 

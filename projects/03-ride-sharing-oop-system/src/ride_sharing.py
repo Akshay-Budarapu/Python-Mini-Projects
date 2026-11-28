@@ -9,10 +9,10 @@ no live GPS or payment integration.)
 
 from __future__ import annotations
 
+import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-import sqlite3
 from typing import Dict, List, Optional
 
 VEHICLE_RATES: Dict[str, float] = {

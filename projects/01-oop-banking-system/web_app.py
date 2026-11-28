@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
+import hmac
+import os
 from pathlib import Path
 from typing import Optional
 
-import hmac
-import os
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
-
 from src.bank import AccountLockedError, AuthenticationError, BankingService, InsufficientFundsError
 
 DB_PATH = os.getenv("BANK_DB_PATH", str(Path(__file__).parent / "data" / "banking.db"))
@@ -96,7 +95,7 @@ def api_create_account(req: CreateAccountRequest):
         acc = service.create_account(req.holder_name, req.email, req.password, req.account_type, req.initial_deposit)
         return {"status": "created", "account_number": acc.account_number, "balance": f"{acc.balance:.2f}"}
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/deposit", dependencies=[Depends(require_api_key)])
@@ -105,7 +104,7 @@ def api_deposit(req: DepositRequest):
         acc = service.deposit(req.account_number, req.amount, req.note)
         return {"status": "ok", "balance": f"{acc.balance:.2f}"}
     except (ValueError, KeyError, AccountLockedError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/withdraw", dependencies=[Depends(require_api_key)])
@@ -114,7 +113,7 @@ def api_withdraw(req: WithdrawRequest):
         acc = service.withdraw(req.account_number, req.password, req.amount, req.note)
         return {"status": "ok", "balance": f"{acc.balance:.2f}"}
     except (ValueError, KeyError, AuthenticationError, AccountLockedError, InsufficientFundsError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/transfer", dependencies=[Depends(require_api_key)])
@@ -123,7 +122,7 @@ def api_transfer(req: TransferRequest):
         src, dst = service.transfer(req.from_account, req.password, req.to_account, req.amount, req.note)
         return {"status": "ok", "from_balance": f"{src.balance:.2f}", "to_balance": f"{dst.balance:.2f}"}
     except (ValueError, KeyError, AuthenticationError, AccountLockedError, InsufficientFundsError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/interest/{account_number}", dependencies=[Depends(require_api_key)])
@@ -132,7 +131,7 @@ def api_interest(account_number: str):
         credited = service.apply_monthly_interest(account_number)
         return {"status": "ok", "interest_credited": f"{credited:.2f}"}
     except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.get("/api/statement/{account_number}", response_class=PlainTextResponse, dependencies=[Depends(require_api_key)])
@@ -140,7 +139,7 @@ def api_statement(account_number: str):
     try:
         return service.format_statement(account_number)
     except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 DASHBOARD_HTML = """<!DOCTYPE html>

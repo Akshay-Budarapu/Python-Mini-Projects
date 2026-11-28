@@ -7,7 +7,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
-
 from src.analysis import DELAY_CAUSE_COLS, compute_summary, load_airlines_data
 
 st.set_page_config(page_title="Airline Flight Delay Analysis", layout="wide")

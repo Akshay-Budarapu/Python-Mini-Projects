@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, Tuple
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -106,7 +107,7 @@ class SolarPowerPredictor:
         self.model = trained["LinearRegression"]
         y_test_pred = self.model.predict(X_test_s)
 
-        coefs = sorted(zip(self.feature_names, self.model.coef_), key=lambda kv: abs(kv[1]), reverse=True)
+        coefs = sorted(zip(self.feature_names, self.model.coef_, strict=True), key=lambda kv: abs(kv[1]), reverse=True)
         top_features = [{"feature": name, "standardized_coef": round(float(val), 4)} for name, val in coefs[:5]]
 
         output_dir.mkdir(parents=True, exist_ok=True)

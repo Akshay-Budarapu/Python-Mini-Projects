@@ -1,8 +1,8 @@
 """Unit tests for Mall Customer Segmentation."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from src.model import run_segmentation
 

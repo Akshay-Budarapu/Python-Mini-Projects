@@ -7,7 +7,6 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-
 from src.ride_sharing import RidePlatform, estimate_fare
 
 app = FastAPI(title="Ride-Sharing Management Console", version="2.0.0")
@@ -38,7 +37,7 @@ def api_estimate(distance_km: float, vehicle_type: str = "SEDAN"):
     try:
         return {"estimated_fare": estimate_fare(distance_km, vehicle_type)}
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/rides")
@@ -48,7 +47,7 @@ def api_book_ride(req: BookRideRequest):
         ride = platform.request_ride(rid, req.pickup, req.dropoff, req.distance_km, req.vehicle_type)
         return ride.__dict__
     except (ValueError, RuntimeError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/rides/{ride_id}/complete")
@@ -56,7 +55,7 @@ def api_complete(ride_id: int):
     try:
         return platform.update_ride_status(ride_id, "COMPLETED").__dict__
     except (KeyError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/rides/{ride_id}/rate/{rating}")
@@ -64,7 +63,7 @@ def api_rate(ride_id: int, rating: int):
     try:
         return platform.rate_ride(ride_id, rating).__dict__
     except (KeyError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 HTML = """<!DOCTYPE html>

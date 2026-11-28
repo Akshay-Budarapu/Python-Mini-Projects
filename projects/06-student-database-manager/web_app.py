@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import hmac
 import os
+from pathlib import Path
 from typing import Optional
+
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
-
 from src.database import Student, StudentDatabase
 
 BASE = Path(__file__).parent
@@ -60,7 +59,7 @@ def api_add_student(req: AddStudentRequest):
         db.insert_student(Student(req.student_id, req.name, req.city, req.phone, req.email))
         return {"status": "created"}
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/grades", dependencies=[Depends(require_api_key)])
@@ -69,7 +68,7 @@ def api_add_grade(req: GradeRequest):
         db.record_grade(req.student_id, req.course_code, req.score)
         return {"status": "recorded"}
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/attendance", dependencies=[Depends(require_api_key)])
@@ -78,7 +77,7 @@ def api_add_attendance(req: AttendanceRequest):
         db.record_attendance(req.student_id, req.course_code, req.status)
         return {"status": "recorded"}
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/export/csv", response_class=PlainTextResponse, dependencies=[Depends(require_api_key)])
